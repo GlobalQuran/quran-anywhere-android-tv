@@ -11,3 +11,5 @@ add_library(gqwoff2 SHARED woff2jni.cc ${WOFF2_SRC} ${BROTLI_SRC})
 target_include_directories(gqwoff2 PRIVATE third_party/woff2/include third_party/woff2/src third_party/brotli/include third_party/brotli)
 target_compile_definitions(gqwoff2 PRIVATE BROTLI_BUILD_ENC_EXTRA_API=0)
 target_link_libraries(gqwoff2 log)
+# Play requires 16 KB memory page alignment for native libraries (NDK 27 still links with 4 KB unless told).
+target_link_options(gqwoff2 PRIVATE -Wl,-z,max-page-size=16384)

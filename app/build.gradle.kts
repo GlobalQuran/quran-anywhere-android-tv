@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -11,16 +13,25 @@ android {
 
     defaultConfig {
         applicationId = "com.globalquran.tv"
-        minSdk = 23            // Android TV, Google TV and Fire TV
+        minSdk = 24            // Android TV, Google TV and Fire TV
         targetSdk = 36
-        versionCode = 1
+        versionCode = 2
         versionName = "1.0.0"
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64") }
         externalNativeBuild { cmake { cppFlags += "-std=c++17" } }
     }
     externalNativeBuild { cmake { path = file("src/main/cpp/CMakeLists.txt"); version = "3.22.1" } }
+    // The upload key lives outside the repository (the same one the other Global Quran Android apps use); without it the release build is simply unsigned.
+    val signing = Properties().apply { file(System.getProperty("user.home") + "/.globalquran-signing/keystore.properties").takeIf { it.exists() }?.inputStream()?.use { load(it) } }
+    signingConfigs {
+        if (signing.isNotEmpty()) create("upload") {
+            storeFile = file(signing.getProperty("storeFile")); storePassword = signing.getProperty("storePassword")
+            keyAlias = signing.getProperty("keyAlias"); keyPassword = signing.getProperty("keyPassword")
+        }
+    }
     buildTypes {
         release {
+            signingConfigs.findByName("upload")?.let { signingConfig = it }
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
