@@ -1,0 +1,1 @@
+-keep class com.globalquran.tv.Woff2 { *; }
