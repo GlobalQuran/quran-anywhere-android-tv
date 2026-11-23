@@ -62,7 +62,7 @@ object Account {
             val r = send("POST", "/api/gq/app/device/start", JSONObject().put("app", GQConfig.APP_ID), null)
             val device = r?.second?.optString("device_code").orEmpty(); val code = r?.second?.optString("user_code").orEmpty()
             if (r == null || r.first != 200 || device.isEmpty() || code.isEmpty()) { flow = if (lastStatus == 404 || lastStatus == 405) Flow.Unavailable else Flow.Failed; return@launch }
-            val uri = r.second.optString("verification_uri").ifEmpty { "globalquran.com/tv" }
+            val uri = r.second.optString("verification_uri").ifEmpty { "globalquran.com/watch" }
             val life = r.second.optDouble("expires_in", 600.0); val interval = maxOf(r.second.optDouble("interval", 5.0), 2.0)
             val expires = Instant.now().plusSeconds(life.toLong())
             flow = Flow.Waiting(code, uri, expires)
