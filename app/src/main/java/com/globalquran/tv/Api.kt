@@ -65,7 +65,7 @@ object Api {
 
     // lists (the app id lets the admin's "Where it shows" hide items from this app)
     suspend fun translations(): List<TranslationInfo> {
-        val list = JSONObject(String(fetch("${GQConfig.API}/v2/list/translation?app=${GQConfig.APP_ID}", "list-translation.json"))).getJSONObject("list")
+        val list = JSONObject(String(fetch("${GQConfig.API}/v2/list/translation?app=${GQConfig.LIST_APP}", "list-translation.json"))).getJSONObject("list")
         return list.keys().asSequence().mapNotNull { id ->
             val e = list.getJSONObject(id)
             if (e.optString("type") != "translation" || e.optString("format") != "text") null
@@ -74,7 +74,7 @@ object Api {
     }
 
     suspend fun reciters(): List<ReciterInfo> {
-        val list = JSONObject(String(fetch("${GQConfig.API}/v2/list/recitor?app=${GQConfig.APP_ID}", "list-recitor.json"))).getJSONObject("list")
+        val list = JSONObject(String(fetch("${GQConfig.API}/v2/list/recitor?app=${GQConfig.LIST_APP}", "list-recitor.json"))).getJSONObject("list")
         val rank = listOf("mp3-128", "mp3-192", "mp3-64", "mp3-48", "mp3-40", "mp3-32"); val bad = setOf("inactive", "disabled")
         return list.keys().asSequence().mapNotNull { id ->
             val e = list.getJSONObject(id); val media = e.optJSONObject("media") ?: return@mapNotNull null
