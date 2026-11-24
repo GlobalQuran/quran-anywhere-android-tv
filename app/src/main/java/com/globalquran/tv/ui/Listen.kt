@@ -1,5 +1,6 @@
 package com.globalquran.tv.ui
 
+import androidx.activity.compose.BackHandler
 import android.view.KeyEvent as AKeyEvent
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -69,6 +70,8 @@ fun ListenScreen() {
     var touch by remember { mutableLongStateOf(0L) }
     val play = remember { FocusRequester() }; val stage = remember { FocusRequester() }
     fun wake() { touch = System.nanoTime(); if (!controls) { controls = true } }
+    // Back hides the buttons first; Back again (already hidden) falls through to the screen's handler and goes Home
+    BackHandler(enabled = controls) { controls = false }
     LaunchedEffect(controls) { runCatching { if (controls) play.requestFocus() else stage.requestFocus() } }
     LaunchedEffect(touch) { delay(6000); if (Store.playing && controls) controls = false }
     val a by animateFloatAsState(if (controls) 1f else 0f, tween(350), label = "controls")

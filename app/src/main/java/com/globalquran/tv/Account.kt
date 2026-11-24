@@ -127,7 +127,7 @@ object Account {
         val s = doc.optJSONObject("set") ?: JSONObject()
         for ((k, v) in set) s.put(k, v)
         doc.put("set", s); doc.put("pos", pos)
-        send("PUT", "/api/gq/sync", doc, t)
+        send("PUT", "/api/gq/sync", JSONObject().put("data", doc), t)   // the server reads body.data
     }
 
     private suspend fun syncDoc(): JSONObject? {
