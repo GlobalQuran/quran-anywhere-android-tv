@@ -70,7 +70,7 @@ fun App() {
     val pal = when (Store.theme) { ThemeChoice.Night -> NightPalette; ThemeChoice.Day -> DayPalette; ThemeChoice.Auto -> if (isSystemInDarkTheme()) NightPalette else DayPalette }
     val view = LocalView.current
     view.keepScreenOn = Store.playing
-    BackHandler(enabled = Store.screen != Screen.Home) { if (Store.screen == Screen.Listen) Store.closeListen() else Store.screen = Screen.Home }
+    BackHandler(enabled = Store.screen != Screen.Home) { if (Store.screen == Screen.Listen) { if (Store.listenBack?.invoke() != true) Store.closeListen() } else Store.screen = Screen.Home }
     CompositionLocalProvider(LocalTV provides pal) {
         val listen = Store.screen == Screen.Listen
         Box(Modifier.fillMaxSize().background(pal.page(listen))) {

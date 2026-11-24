@@ -1,6 +1,5 @@
 package com.globalquran.tv.ui
 
-import androidx.activity.compose.BackHandler
 import android.view.KeyEvent as AKeyEvent
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -21,7 +20,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -70,8 +71,12 @@ fun ListenScreen() {
     var touch by remember { mutableLongStateOf(0L) }
     val play = remember { FocusRequester() }; val stage = remember { FocusRequester() }
     fun wake() { touch = System.nanoTime(); if (!controls) { controls = true } }
-    // Back hides the buttons first; Back again (already hidden) falls through to the screen's handler and goes Home
-    BackHandler(enabled = controls) { controls = false }
+    // Back hides the buttons first; Back again (already hidden) goes Home. The app's one Back handler (Screens.kt) asks this; a BackHandler here would lose to it, being registered earlier.
+    val controlsNow by rememberUpdatedState(controls)
+    DisposableEffect(Unit) {
+        Store.listenBack = { if (controlsNow) { controls = false; true } else false }
+        onDispose { Store.listenBack = null }
+    }
     LaunchedEffect(controls) { runCatching { if (controls) play.requestFocus() else stage.requestFocus() } }
     LaunchedEffect(touch) { delay(6000); if (Store.playing && controls) controls = false }
     val a by animateFloatAsState(if (controls) 1f else 0f, tween(350), label = "controls")

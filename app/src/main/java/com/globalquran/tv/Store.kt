@@ -58,6 +58,8 @@ object Store {
 
     // live
     var screen by mutableStateOf(Screen.Home)
+    /** Listen sets this: it hides the player buttons and returns true if they were showing (Back then does nothing more). */
+    var listenBack: (() -> Boolean)? = null
     var content by mutableStateOf<VerseContent?>(null); private set
     var shown by mutableStateOf(true); private set
     var toast by mutableStateOf<String?>(null); private set
