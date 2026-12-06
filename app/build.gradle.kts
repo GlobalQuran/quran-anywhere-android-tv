@@ -15,8 +15,8 @@ android {
         applicationId = "com.globalquran.tv"
         minSdk = 24            // Android TV, Google TV and Fire TV
         targetSdk = 36
-        versionCode = 2
-        versionName = "1.0.0"
+        versionCode = 3
+        versionName = "1.0.1"
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64") }
         externalNativeBuild { cmake { cppFlags += "-std=c++17" } }
     }
