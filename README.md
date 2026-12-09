@@ -62,3 +62,9 @@ Others: `--es screen surahs|settings`, `--es listenKind book`, `--es lsbg 2|3|4`
 ## Part of Quran Anywhere
 
 The Global Quran reader on every screen: [web](https://github.com/GlobalQuran/quran-anywhere) · [Apple TV](https://github.com/GlobalQuran/quran-anywhere-apple-tv) · **Android TV** · [LG TV](https://github.com/GlobalQuran/quran-anywhere-lg-tv) · [Apple Vision Pro](https://github.com/GlobalQuran/quran-anywhere-vision-pro) · [Meta Quest](https://github.com/GlobalQuran/quran-anywhere-quest-vr) · [WordPress](https://github.com/GlobalQuran/quran-anywhere-wordpress)
+
+## License
+
+The code is licensed under [Apache 2.0](LICENSE). The names "Global Quran" and "Quran Anywhere" and their logos are not part of that license, so if you build on this code, please give your app its own name.
+
+The Quran text, translations, recitations and Mushaf fonts (from [Quran.com](https://quran.com)) come from their own sources and keep their own terms. The woff2 and brotli decoders in `app/src/main/cpp/third_party` are Google's, under the MIT license.
